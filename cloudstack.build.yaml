@@ -1,0 +1,4 @@
+stack: go-service
+commands:
+  setup: go mod download
+  verify: test -z "$(gofmt -l . | grep -v '^vendor/')" && go vet ./... && go build ./... && go test -count=1 -timeout 15m ./...
