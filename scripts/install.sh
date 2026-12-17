@@ -15,7 +15,7 @@ set -euo pipefail
 
 REPO_URL="https://github.com/geekychris/claude-session-analyzer.git"
 BIN_DIR="${CLAUDE_TRACE_BIN_DIR:-$HOME/.local/bin}"
-APPS_DIR="${CLAUDE_TRACE_APPS_DIR:-$HOME/Applications}"
+APPS_DIR="${CLAUDE_TRACE_APPS_DIR:-/Applications/myapps}"   # where Chris's own Mac apps live
 CACHE_ROOT="${XDG_CACHE_HOME:-$HOME/Library/Caches}"
 REPO_DIR="$CACHE_ROOT/claude-session-analyzer"
 
@@ -52,6 +52,7 @@ if command -v wails >/dev/null; then
     mkdir -p "$APPS_DIR"
     rm -rf "$APPS_DIR/claude-trace.app"
     cp -R build/bin/claude-trace.app "$APPS_DIR/"
+    [[ "$APPS_DIR" == "$HOME/Applications" ]] || rm -rf "$HOME/Applications/claude-trace.app"
     ok "installed $APPS_DIR/claude-trace.app"
   else
     warn "wails build finished but build/bin/claude-trace.app was not found; skipped .app install"
