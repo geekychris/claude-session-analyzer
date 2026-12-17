@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/geekychris/claude-session-analyzer/
 ```
 
 Re-run any time to update (git pull + rebuild). CLI lands in
-`~/.local/bin/ct`, app in `~/Applications/claude-trace.app`. Override with
+`~/.local/bin/ct`, app in `/Applications/myapps/claude-trace.app`. Override with
 `CLAUDE_TRACE_BIN_DIR` / `CLAUDE_TRACE_APPS_DIR` env vars.
 
 CLI-only via `go install`:
@@ -40,7 +40,7 @@ on launch. The slug is the `~/.claude/projects/<slug>` directory name
 open -n -a claude-trace --args --project -Users-chris-code-my-repo
 
 # Direct binary launch (always forwards flags):
-"$HOME/Applications/claude-trace.app/Contents/MacOS/claude_trace" \
+"/Applications/myapps/claude-trace.app/Contents/MacOS/claude_trace" \
     --project "-Users-chris-code-my-repo" &
 ```
 
